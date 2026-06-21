@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">My Orders</h2>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Order ID</th>
+    <th>Date</th>
+    <th>Total Amount</th>
+</tr>
+
+{% for order in orders %}
+
+<tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.order_date }}</td>
+    <td>₹{{ order.total_amount }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

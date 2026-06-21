@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Shopping Cart</h2>
+
+{% if products %}
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Product</th>
+    <th>Price</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+    <td>{{ product.product_name }}</td>
+    <td>₹{{ product.price }}</td>
+</tr>
+
+{% endfor %}
+
+<tr>
+    <td><strong>Total</strong></td>
+    <td><strong>₹{{ total }}</strong></td>
+</tr>
+
+</table>
+
+<a href="/checkout" class="btn btn-success">
+    Checkout
+</a>
+
+{% else %}
+
+<div class="alert alert-warning">
+    Cart is Empty
+</div>
+
+{% endif %}
+
+{% endblock %}

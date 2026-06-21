@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4 text-center">
+    Product Catalog
+</h2>
+
+<form method="GET" action="/">
+    <div class="input-group mb-4">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search Product">
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </div>
+</form>
+
+<div class="row">
+
+{% for product in products %}
+
+<div class="col-md-4">
+
+<div class="card mb-4 shadow">
+
+<img src="{{ product['image_url'] }}"
+    class="card-img-top"
+    alt="{{ product['product_name'] }}"
+    style="height:250px;width:100%;object-fit:cover;">
+
+<div class="card-body">
+
+<h5>{{ product.product_name }}</h5>
+
+<p>{{ product.description }}</p>
+
+<h4>₹{{ product.price }}</h4>
+
+<a href="/add_to_cart/{{ product.id }}"
+   class="btn btn-success">
+    Add To Cart
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

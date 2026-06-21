@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Admin Dashboard
+</h2>
+
+<div class="card p-4 mb-4">
+
+<h4>Add New Product</h4>
+
+<form method="POST" action="/add_product">
+
+<div class="mb-3">
+    <input
+    type="text"
+    name="product_name"
+    class="form-control"
+    placeholder="Product Name"
+    required>
+</div>
+
+<div class="mb-3">
+    <textarea
+    name="description"
+    class="form-control"
+    placeholder="Description"
+    required></textarea>
+</div>
+
+<div class="mb-3">
+    <input
+    type="number"
+    name="price"
+    class="form-control"
+    placeholder="Price"
+    required>
+</div>
+
+<div class="mb-3">
+    <input
+    type="text"
+    name="image_url"
+    class="form-control"
+    placeholder="Image URL"
+    required>
+</div>
+
+<button class="btn btn-success">
+    Add Product
+</button>
+
+</form>
+
+</div>
+
+<h4>Available Products</h4>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Action</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.id }}</td>
+
+<td>{{ product.product_name }}</td>
+
+<td>₹{{ product.price }}</td>
+
+<td>
+
+<a href="/delete_product/{{ product.id }}"
+   class="btn btn-danger btn-sm">
+   Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
